@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kay's Fragrance Enterprise | Luxury Perfumes in Accra</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0A0A0A;color:#F5EFE6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#0A0A0A;border-bottom:1px solid #C9A227;display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:48px;width:48px;border-radius:50%;border:2px solid #C9A227;object-fit:cover}
+.logo{font-family:Georgia,serif;font-size:20px;letter-spacing:1px;line-height:1}.logo span{color:#C9A227}
+.logo small{font-size:10px;letter-spacing:3px;color:#aaa;font-family:'Segoe UI',sans-serif}
+nav{display:flex;gap:16px;font-size:14px}
+.cart-btn{background:#C9A227;color:#000;border:0;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+.hero{padding:30px 20px 50px;text-align:center;background:radial-gradient(circle at top,#2a2100,#0A0A0A 60%)}
+.hero-logo{width:130px;height:130px;border-radius:50%;border:3px solid #C9A227;object-fit:cover;box-shadow:0 0 30px rgba(201,162,39,.5);margin-bottom:14px}
+.hero h1{font-family:Georgia,serif;font-size:38px;line-height:1.1}.hero h1 em{color:#C9A227;font-style:normal}
+.hero p{margin:14px auto;max-width:520px;color:#ccc}
+.hero button{background:#C9A227;color:#000;border:0;padding:13px 24px;border-radius:25px;font-weight:800;margin-top:10px;cursor:pointer}
+.filters{display:flex;gap:8px;overflow:auto;padding:16px 20px}
+.filters button{white-space:nowrap;background:#1a1a1a;color:#fff;border:1px solid #333;padding:8px 16px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#C9A227;color:#000;border-color:#C9A227}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:0 20px 30px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden}
+.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#1e1a05,#0A0A0A)}
+.card-body{padding:12px}
+.badge{font-size:11px;color:#C9A227;letter-spacing:1px;text-transform:uppercase}
+.card-body h3{font-size:15px;margin:5px 0;font-family:Georgia,serif}
+.card-body p{font-size:12px;color:#aaa;line-height:1.4}
+.price{margin:10px 0;font-weight:800;color:#C9A227}
+.add{width:100%;background:#C9A227;color:#000;border:0;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+section.info{padding:20px;border-top:1px solid #222}
+section.info h2{font-family:Georgia,serif;margin-bottom:8px}.gold{color:#C9A227}
+footer{padding:20px;text-align:center;color:#888;font-size:13px;border-top:1px solid #222}
+#cartDrawer{position:fixed;right:0;top:0;width:100%;max-width:380px;height:100%;background:#111;border-left:2px solid #C9A227;padding:18px;display:none;overflow:auto;z-index:20}
+#cartDrawer.open{display:block}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #222;font-size:14px}
+.qty button{background:#222;color:#fff;border:0;width:24px;height:24px;border-radius:50%;cursor:pointer}
+.checkout{width:100%;background:#25D366;color:#000;border:0;padding:13px;border-radius:12px;font-weight:800;margin-top:14px;cursor:pointer}
+.close{background:#222;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+@media(min-width:700px){.hero h1{font-size:52px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-wrap">
+    <img src="logo.png" style="height:45px;border-radius:50%">
+    <div class="logo">KAY'S <span>FRAGRANCE</span><br><small>ENTERPRISE</small></div>
+  </div>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+  <img src="logo.png" class="hero-logo" alt="Kay's Logo">
+  <p style="letter-spacing:3px;color:#C9A227;font-size:12px">✦ ACCRA • GHANA ✦</p>
+  <h1>Smell Expensive.<br><em>Spend Smart.</em></h1>
+  <p>Authentic luxury perfumes, body mists & gift sets. Same-day delivery in Accra. Nationwide delivery available.</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Bestsellers →</button>
+  <p style="font-size:12px;margin-top:12px">⭐ 4.9 Rated • 100% Authentic • Free Gift On Every Order</p>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="shop"></div>
+
+<section class="info" id="about">
+  <h2>Why Kay's <span class="gold">?</span></h2>
+  <p>Kay's Fragrance Enterprise is your plug for original designer & Arabian perfumes in Accra. We stock Kayali, Lattafa, Armaf, Victoria's Secret and more — at prices that make sense.</p>
+  <p style="margin-top:10px">📍 Accra, Ghana &nbsp;|&nbsp; 📱 Order on WhatsApp &nbsp;|&nbsp; 🚚 Delivery in Accra & Nationwide</p>
+</section>
+
+<div id="cartDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your Cart</h2><button class="close" onclick="toggleCart()">✕</button></div>
+  <div id="cartItems" style="margin-top:12px"></div>
+  <p id="total" style="font-weight:800;margin-top:14px;font-size:18px"></p>
+  <button class="checkout" onclick="checkout()">Order on WhatsApp →</button>
+  <p style="font-size:12px;color:#aaa;margin-top:8px">You will be sent to WhatsApp with your order. Pay on delivery / MoMo.</p>
+</div>
+
+<footer>© 2026 Kay's Fragrance Enterprise • Made with love in Accra • Black & Gold Luxury</footer>
+
+<script>
+const products=[
+{id:1,name:"Kayali Vanilla | 28",cat:"For Her",price:1250,notes:"Vanilla Orchid • Tonka • Musk",emoji:"🍦"},
+{id:2,name:"Kayali Eden Juicy Apple | 01",cat:"For Her",price:1150,notes:"Apple • Lychee • Raspberry",emoji:"🍎"},
+{id:3,name:"Lattafa Khamrah",cat:"For Him",price:380,notes:"Cinnamon • Nutmeg • Vanilla",emoji:"🔥"},
+{id:4,name:"Lattafa Yara",cat:"For Her",price:420,notes:"Orchid • Tropical • Musk",emoji:"🌸"},
+{id:5,name:"Armaf Club De Nuit Intense",cat:"For Him",price:650,notes:"Smoky • Lemon • Musk",emoji:"🖤"},
+{id:6,name:"Victoria's Secret Bombshell Mist",cat:"Body Mist",price:180,notes:"Peony • Passionfruit • Vanilla",emoji:"💐"},
+{id:7,name:"Victoria's Secret Candy Baby Mist",cat:"Body Mist",price:170,notes:"Sweet • Fruity • Creamy",emoji:"🍬"},
+{id:8,name:"Kayali Musk | 12 + Vanilla Gift Set",cat:"Gift Sets",price:950,notes:"4 x 30ml • Perfect Gift",emoji:"🎁"},
+{id:9,name:"Lattafa Asad",cat:"For Him",price:400,notes:"Black Pepper • Pineapple • Vanilla",emoji:"🦁"},
+{id:10,name:"Qaed Al Fursan",cat:"Unisex",price:350,notes:"Pineapple • Bergamot • Woody",emoji:"🍍"},
+{id:11,name:"Kayali Lemon Sugar | 14",cat:"For Her",price:1200,notes:"Lemon • Sugar • Musk",emoji:"🍋"},
+{id:12,name:"Oud Satin Royale",cat:"Unisex",price:550,notes:"Oud • Rose • Amber",emoji:"🌹"},
+];
+let cats=["All","For Her","For Him","Unisex","Body Mist","Gift Sets"];
+let active="All"; let cart={};
+function renderFilters(){
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){active=c;renderFilters();renderShop();}
+function renderShop(){
+  let list=products.filter(p=>active==="All"||p.cat===active);
+  document.getElementById('shop').innerHTML=list.map(p=>`
+  <div class="card">
+    <div class="card-img">${p.emoji}</div>
+    <div class="card-body">
+      <div class="badge">${p.cat}</div>
+      <h3>${p.name}</h3>
+      <p>${p.notes} • 100ml</p>
+      <div class="price">GH₵ ${p.price}</div>
+      <button class="add" onclick="add(${p.id})">Add to Cart</button>
+    </div>
+  </div>`).join('');
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart();}
+function change(id,d){cart[id]+=d; if(cart[id]<=0) delete cart[id]; updateCart();}
+function updateCart(){
+  let count=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('count').innerText=count;
+  let items=Object.keys(cart).map(id=>{
+    let p=products.find(x=>x.id==id); let q=cart[id];
+    return `<div class="cart-item"><div><b>${p.name}</b><br>GH₵ ${p.price} x ${q}</div><div class="qty"><button onclick="change(${id},-1)">-</button> ${q} <button onclick="change(${id},1)">+</button><br><b>GH₵ ${p.price*q}</b></div></div>`
+  }).join('') || "<p>Your cart is empty. Add a fragrance you love.</p>";
+  document.getElementById('cartItems').innerHTML=items;
+  let total=Object.keys(cart).reduce((s,id)=>s+products.find(x=>x.id==id).price*cart[id],0);
+  document.getElementById('total').innerText= total? "Total: GH₵ "+total : "";
+}
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');}
+function checkout(){
+  let msg="Hello Kay's Fragrance Enterprise! I want to order:\n";
+  Object.keys(cart).forEach(id=>{let p=products.find(x=>x.id==id); msg+=`- ${p.name} x ${cart[id]} = GH₵ ${p.price*cart[id]}\n`});
+  let total=Object.keys(cart).reduce((s,id)=>s+products.find(x=>x.id==id).price*cart[id],0);
+  msg+=`Total: GH₵ ${total}\nName:\nLocation for delivery:`;
+  window.open("https://wa.me/233000000000?text="+encodeURIComponent(msg),"_blank");
+}
+renderFilters();renderShop();updateCart();
+</script>
+</body>
+</html>
