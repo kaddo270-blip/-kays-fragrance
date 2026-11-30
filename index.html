@@ -136,7 +136,7 @@ function checkout(){
   Object.keys(cart).forEach(id=>{let p=products.find(x=>x.id==id); msg+=`- ${p.name} x ${cart[id]} = GH₵ ${p.price*cart[id]}\n`});
   let total=Object.keys(cart).reduce((s,id)=>s+products.find(x=>x.id==id).price*cart[id],0);
   msg+=`Total: GH₵ ${total}\nName:\nLocation for delivery:`;
-  window.open("https://wa.me/233000000000?text="+encodeURIComponent(msg),"_blank");
+  window.open("https://wa.me/233539230542?text="+encodeURIComponent(msg),"_blank");
 }
 renderFilters();renderShop();updateCart();
 </script>
