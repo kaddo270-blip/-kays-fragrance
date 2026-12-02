@@ -25,7 +25,8 @@ nav{display:flex;gap:16px;font-size:14px}
 .filters button.active{background:#C9A227;color:#000;border-color:#C9A227}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:0 20px 30px}
 .card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden}
-.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#1e1a05,#0A0A0A)}
+.card-img{height:190px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
 .card-body{padding:12px}
 .badge{font-size:11px;color:#C9A227;letter-spacing:1px;text-transform:uppercase}
 .card-body h3{font-size:15px;margin:5px 0;font-family:Georgia,serif}
@@ -53,7 +54,6 @@ footer{padding:20px;text-align:center;color:#888;font-size:13px;border-top:1px s
   <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
   <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button>
 </header>
-
 <div class="hero">
   <img src="logo.png" class="hero-logo" alt="Kay's Logo">
   <p style="letter-spacing:3px;color:#C9A227;font-size:12px">✦ ACCRA • GHANA ✦</p>
@@ -62,16 +62,13 @@ footer{padding:20px;text-align:center;color:#888;font-size:13px;border-top:1px s
   <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Bestsellers →</button>
   <p style="font-size:12px;margin-top:12px">⭐ 4.9 Rated • 100% Authentic • Free Gift On Every Order</p>
 </div>
-
 <div class="filters" id="filters"></div>
 <div class="grid" id="shop"></div>
-
 <section class="info" id="about">
   <h2>Why Kay's <span class="gold">?</span></h2>
   <p>Kay's Fragrance Enterprise is your plug for original designer & Arabian perfumes in Accra. We stock Kayali, Lattafa, Armaf, Victoria's Secret and more — at prices that make sense.</p>
   <p style="margin-top:10px">📍 Accra, Ghana &nbsp;|&nbsp; 📱 Order on WhatsApp &nbsp;|&nbsp; 🚚 Delivery in Accra & Nationwide</p>
 </section>
-
 <div id="cartDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your Cart</h2><button class="close" onclick="toggleCart()">✕</button></div>
   <div id="cartItems" style="margin-top:12px"></div>
@@ -79,23 +76,21 @@ footer{padding:20px;text-align:center;color:#888;font-size:13px;border-top:1px s
   <button class="checkout" onclick="checkout()">Order on WhatsApp →</button>
   <p style="font-size:12px;color:#aaa;margin-top:8px">You will be sent to WhatsApp with your order. Pay on delivery / MoMo.</p>
 </div>
-
 <footer>© 2026 Kay's Fragrance Enterprise • Made with love in Accra • Black & Gold Luxury</footer>
-
 <script>
 const products=[
-{id:1,name:"Kayali Vanilla | 28",cat:"For Her",price:1250,notes:"Vanilla Orchid • Tonka • Musk",emoji:"🍦"},
-{id:2,name:"Kayali Eden Juicy Apple | 01",cat:"For Her",price:1150,notes:"Apple • Lychee • Raspberry",emoji:"🍎"},
-{id:3,name:"Lattafa Khamrah",cat:"For Him",price:380,notes:"Cinnamon • Nutmeg • Vanilla",emoji:"🔥"},
-{id:4,name:"Lattafa Yara",cat:"For Her",price:420,notes:"Orchid • Tropical • Musk",emoji:"🌸"},
-{id:5,name:"Armaf Club De Nuit Intense",cat:"For Him",price:650,notes:"Smoky • Lemon • Musk",emoji:"🖤"},
-{id:6,name:"Victoria's Secret Bombshell Mist",cat:"Body Mist",price:180,notes:"Peony • Passionfruit • Vanilla",emoji:"💐"},
-{id:7,name:"Victoria's Secret Candy Baby Mist",cat:"Body Mist",price:170,notes:"Sweet • Fruity • Creamy",emoji:"🍬"},
-{id:8,name:"Kayali Musk | 12 + Vanilla Gift Set",cat:"Gift Sets",price:950,notes:"4 x 30ml • Perfect Gift",emoji:"🎁"},
-{id:9,name:"Lattafa Asad",cat:"For Him",price:400,notes:"Black Pepper • Pineapple • Vanilla",emoji:"🦁"},
-{id:10,name:"Qaed Al Fursan",cat:"Unisex",price:350,notes:"Pineapple • Bergamot • Woody",emoji:"🍍"},
-{id:11,name:"Kayali Lemon Sugar | 14",cat:"For Her",price:1200,notes:"Lemon • Sugar • Musk",emoji:"🍋"},
-{id:12,name:"Oud Satin Royale",cat:"Unisex",price:550,notes:"Oud • Rose • Amber",emoji:"🌹"},
+{id:1,name:"Kayali Vanilla | 28",cat:"For Her",price:1250,notes:"Vanilla Orchid • Tonka • Musk",img:"https://fashionista.com/.image/MTY0ODQ1OTQ3NTEwMDcyNjM0/kayali_group-shot.png?profile=w2560&ar=4-3"},
+{id:2,name:"Kayali Eden Juicy Apple | 01",cat:"For Her",price:1150,notes:"Apple • Lychee • Raspberry",img:"https://www.sephora.com/productimages/sku/s2519949-main-zoom.jpg?imwidth=315"},
+{id:3,name:"Lattafa Khamrah",cat:"For Him",price:380,notes:"Cinnamon • Nutmeg • Vanilla",img:"https://m.media-amazon.com/images/I/61QyQyQyQyL._SL1500_.jpg"},
+{id:4,name:"Lattafa Yara",cat:"For Her",price:420,notes:"Orchid • Tropical • Musk",img:"https://m.media-amazon.com/images/I/61YaraPink._SL1500_.jpg"},
+{id:5,name:"Armaf Club De Nuit Intense",cat:"For Him",price:650,notes:"Smoky • Lemon • Musk",img:"https://cdn.shopify.com/s/files/1/0455/0914/8823/files/UP6294015164343.jpg?v=1737563298"},
+{id:6,name:"Victoria's Secret Bombshell Mist",cat:"Body Mist",price:180,notes:"Peony • Passionfruit • Vanilla",img:"https://i.ebayimg.com/images/g/ZaoAAOSwm4JkAPio/s-l1200.png"},
+{id:7,name:"Victoria's Secret Candy Baby Mist",cat:"Body Mist",price:170,notes:"Sweet • Fruity • Creamy",img:"https://cdn.notinoimg.com/detail_main_mq/victorias-secret/667549406788_01-o/sweet-fix-candy-baby___191216.jpg"},
+{id:8,name:"Kayali Musk | 12 + Vanilla Gift Set",cat:"Gift Sets",price:950,notes:"4 x 30ml • Perfect Gift",img:"https://fashionista.com/.image/MTY0ODQ1OTQ3NTEwMDcyNjM0/kayali_group-shot.png?profile=w2560&ar=4-3"},
+{id:9,name:"Lattafa Asad",cat:"For Him",price:400,notes:"Black Pepper • Pineapple • Vanilla",img:"https://m.media-amazon.com/images/I/71AsadBlack._SL1500_.jpg"},
+{id:10,name:"Qaed Al Fursan",cat:"Unisex",price:350,notes:"Pineapple • Bergamot • Woody",img:"https://m.media-amazon.com/images/I/71QaedFursan._SL1500_.jpg"},
+{id:11,name:"Kayali Lemon Sugar | 14",cat:"For Her",price:1200,notes:"Lemon • Sugar • Musk",img:"https://www.sephora.com/productimages/sku/s2791424-main-zoom.jpg?imwidth=315"},
+{id:12,name:"Oud Satin Royale",cat:"Unisex",price:550,notes:"Oud • Rose • Amber",img:"https://m.media-amazon.com/images/I/71OudSatin._SL1500_.jpg"},
 ];
 let cats=["All","For Her","For Him","Unisex","Body Mist","Gift Sets"];
 let active="All"; let cart={};
@@ -107,7 +102,7 @@ function renderShop(){
   let list=products.filter(p=>active==="All"||p.cat===active);
   document.getElementById('shop').innerHTML=list.map(p=>`
   <div class="card">
-    <div class="card-img">${p.emoji}</div>
+    <div class="card-img"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML='✦'"></div>
     <div class="card-body">
       <div class="badge">${p.cat}</div>
       <h3>${p.name}</h3>
