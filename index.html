@@ -8,16 +8,15 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:#ffffff;color:#000}
-header{background:#000;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-.logo-wrap{display:flex;align-items:center;gap:10px}
-.logo-img{width:50px;height:50px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:900;font-size:28px;border:2px solid #fff}
-.logo{font-family:'Cinzel',serif;color:#fff;font-weight:900;font-size:22px;line-height:1;letter-spacing:1px}
-.logo span{font-size:10px;letter-spacing:4px;color:#ccc;font-weight:700;font-family:'Poppins',sans-serif;display:block;margin-top:2px}
-nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:500}
-.cart-btn{background:#fff;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer}
-.hero{text-align:center;padding:55px 20px;background:#000;color:#fff}
-.hero h1{font-size:44px;font-family:'Cinzel',serif;line-height:1.1;color:#fff}
-.hero h1 b{color:#fff;text-decoration:underline;text-underline-offset:8px}
+header{background:#000;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.logo-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
+.logo-img{width:46px;height:46px;min-width:46px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:900;font-size:26px}
+.logo{font-family:'Cinzel',serif;color:#fff;font-weight:900;font-size:19px;line-height:1;letter-spacing:0.5px}
+.logo span{font-size:9px;letter-spacing:3px;color:#ccc;font-weight:700;font-family:'Poppins',sans-serif;display:block;margin-top:2px}
+nav a{color:#fff;text-decoration:none;margin:0 8px;font-weight:500;font-size:14px}
+.cart-btn{background:#fff;color:#000;border:none;padding:9px 15px;border-radius:20px;font-weight:700;cursor:pointer;white-space:nowrap}
+.hero{text-align:center;padding:45px 15px;background:#000;color:#fff}
+.hero h1{font-size:36px;font-family:'Cinzel',serif;line-height:1.15;color:#fff}
 .hero p{margin:14px 0 22px;color:#ddd}
 .hero a{background:#fff;color:#000;padding:13px 24px;border-radius:25px;text-decoration:none;font-weight:700;display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:20px;max-width:1200px;margin:auto}
@@ -29,7 +28,6 @@ nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:500}
 .info p{color:#666;font-size:13px}
 .price{color:#000;font-weight:900;font-size:19px;margin:10px 0}
 .add{width:100%;background:#000;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
-.add:hover{background:#333}
 .why{max-width:1200px;margin:20px auto;padding:25px 20px;background:#000;color:#fff;border-radius:14px}
 .why h2{color:#fff;margin-bottom:10px;font-family:'Cinzel',serif}
 .why p{color:#ddd;line-height:1.6}
@@ -38,19 +36,20 @@ footer{text-align:center;padding:25px;color:#666;border-top:1px solid #ddd;margi
 </head>
 <body>
 <header><div class="logo-wrap"><div class="logo-img">K</div><div class="logo">KAY'S FRAGRANCE<span>ENTERPRISE • ACCRA</span></div></div><nav><a href="#">Shop</a><a href="#">About</a></nav><button class="cart-btn" onclick="checkout()">Cart (<span id="count">0</span>)</button></header>
-<div class="hero"><h1>Luxury Scents, <b>Accra Prices.</b></h1><p>Original designer & Arabian perfumes — delivered in Accra & nationwide.</p><a href="#">Shop Best Sellers</a></div>
+<div class="hero"><h1>Luxury Scents, Accra Prices.</h1><p>Original designer & Arabian perfumes — delivered in Accra & nationwide.</p><a href="#">Shop Best Sellers</a></div>
 <div class="grid" id="grid"></div>
 <div class="why"><h2>Why Kay's ?</h2><p>Kay's Fragrance Enterprise is your plug for original designer & Arabian perfumes in Accra. We stock Kayali, Lattafa, Armaf, Victoria's Secret and more — at prices that make sense.</p><p style="margin-top:10px">📍 Accra, Ghana | 💬 Order on WhatsApp | 🚚 Delivery in Accra & Nationwide</p></div>
 <footer>© 2026 Kay's Fragrance Enterprise • Accra, Ghana</footer>
 <script>
 const products=[
-{name:"Lattafa Asad",cat:"FOR HIM",notes:"Black Pepper • Pineapple • Vanilla • 100ml",price:400,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80"},
-{name:"Qaed Al Fursan",cat:"UNISEX",notes:"Pineapple • Bergamot • Woody • 100ml",price:350,img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80"},
-{name:"Kayali Lemon Sugar | 14",cat:"FOR HER",notes:"Lemon • Sugar • Musk • 100ml",price:1200,img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80"},
-{name:"Oud Satin Royale",cat:"UNISEX",notes:"Oud • Rose • Amber • 100ml",price:550,img:"https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80"},
-{name:"Lattafa Khamrah",cat:"UNISEX",notes:"Cinnamon • Nutmeg • Vanilla • 100ml",price:380,img:"https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&q=80"},
-{name:"Club de Nuit Intense",cat:"FOR HIM",notes:"Lemon • Blackcurrant • Musk • 105ml",price:550,img:"https://images.unsplash.com/photo-1610461888750-10bfc601b874?w=600&q=80"},
-{name:"Victoria's Secret Bombshell",cat:"FOR HER",notes:"Peony • Passionfruit • Vanilla • 250ml",price:450,img:"https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80"}
+{name:"Lattafa Asad",cat:"FOR HIM",notes:"Black Pepper • Pineapple • Vanilla • 100ml",price:400,img:"asad.jpg"},
+{name:"Qaed Al Fursan",cat:"UNISEX",notes:"Pineapple • Bergamot • Woody • 100ml",price:350,img:"qaed.jpg"},
+{name:"Kayali Lemon Sugar | 14",cat:"FOR HER",notes:"Lemon • Sugar • Musk • 100ml",price:1200,img:"kayali.jpg"},
+{name:"Oud Satin Royale",cat:"UNISEX",notes:"Oud • Rose • Amber • 100ml",price:550,img:"oud.jpg"},
+{name:"Lattafa Khamrah",cat:"UNISEX",notes:"Cinnamon • Nutmeg • Vanilla • 100ml",price:380,img:"khamrah.jpg"},
+{name:"Club de Nuit Intense",cat:"FOR HIM",notes:"Lemon • Blackcurrant • Musk • 105ml",price:550,img:"club.jpg"},
+{name:"Oud Al Layl",cat:"UNISEX",notes:"Oud • Rose • Amber • 100ml",price:450,img:"layl.jpg"},
+{name:"Victoria's Secret Bombshell",cat:"FOR HER",notes:"Peony • Passionfruit • Vanilla • 250ml",price:450,img:"bombshell.jpg"}
 ];
 let cart=0;
 const grid=document.getElementById('grid');
